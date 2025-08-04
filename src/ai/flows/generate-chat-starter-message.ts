@@ -12,11 +12,14 @@
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
-const GenerateChatStarterMessageOutputSchema = z.string().describe('An engaging starter message for new users.');
+const GenerateChatStarterMessageOutputSchema = z.object({
+  message: z.string().describe('An engaging starter message for new users.'),
+});
 export type GenerateChatStarterMessageOutput = z.infer<typeof GenerateChatStarterMessageOutputSchema>;
 
-export async function generateChatStarterMessage(): Promise<GenerateChatStarterMessageOutput> {
-  return generateChatStarterMessageFlow({});
+export async function generateChatStarterMessage(): Promise<string> {
+  const result = await generateChatStarterMessageFlow({});
+  return result.message;
 }
 
 const prompt = ai.definePrompt({
